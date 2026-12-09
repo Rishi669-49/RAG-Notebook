@@ -1,0 +1,6 @@
+{
+  "name": "RAG Notebook",
+  "description": "Source-grounded study assistant powered by FastAPI, PDF chunking, FAISS vector search, and Gemini citations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101321">
+  <title>RAG Notebook — Android</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-periwinkle': '#7885ff',
+        'brand-indigo': '#5b54cf',
+        'brand-glow': '#8586ff',
+        'brand-sky': '#65a9ff',
+        'brand-orb-light': '#c1c5ff',
+        'light-primary': '#5864ca',
+        'light-on-primary': '#ffffff',
+        'light-primary-container': '#e5e8ff',
+        'light-on-primary-container': '#283b75',
+        'light-secondary': '#2b79cb',
+        'light-on-secondary': '#070707',
+        'light-tertiary': '#3889d9',
+        'light-on-tertiary': '#1F1F1F',
+        'light-surface': '#edf4ff',
+        'light-surface-container-low': '#f5f8ff',
+        'light-surface-container': '#ffffff',
+        'light-surface-container-high': '#e5efff',
+        'light-on-surface': '#202642',
+        'light-on-surface-variant': '#5e6886',
+        'light-outline': '#65719a',
+        'light-outline-variant': '#dce5f6',
+        'light-error': '#ba1a1a',
+        'light-on-error': '#ffffff',
+        'dark-primary': '#5b54cf',
+        'dark-on-primary': '#ffffff',
+        'dark-primary-container': '#7885ff',
+        'dark-on-primary-container': '#000766',
+        'dark-secondary': '#8586ff',
+        'dark-on-secondary': '#000766',
+        'dark-tertiary': '#65a9ff',
+        'dark-on-tertiary': '#001c39',
+        'dark-surface': '#0e101a',
+        'dark-surface-container-low': '#101321',
+        'dark-surface-container': '#1c1f33',
+        'dark-surface-container-high': '#242841',
+        'dark-on-surface': '#f4f5ff',
+        'dark-on-surface-variant': '#aeb2c5',
+        'dark-outline': '#777d9c',
+        'dark-outline-variant': '#2f324a',
+        'dark-error': '#ff5449',
+        'dark-on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['10px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['9px', { lineHeight: '12px', letterSpacing: '1.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .ambient-bg {
+      background:
+        radial-gradient(ellipse at 74% 26%, rgba(35, 85, 145, 0.23), transparent 35%),
+        radial-gradient(ellipse at 56% 88%, rgba(92, 55, 153, 0.22), transparent 36%),
+        linear-gradient(125deg, #111321, #10111b 70%);
+    }
+    html:not(.dark) .ambient-bg {
+      background:
+        radial-gradient(ellipse at 80% 15%, rgba(117, 174, 255, 0.45), transparent 38%),
+        radial-gradient(ellipse at 20% 85%, rgba(163, 190, 255, 0.4), transparent 40%),
+        linear-gradient(130deg, #f5f8ff, #e5efff);
+    }
+    .brand-mark-grad {
+      background: linear-gradient(145deg, #5b54cf, #4451c9);
+      box-shadow: 0 7px 24px rgba(102, 100, 219, 0.28);
+    }
+    .avatar-grad {
+      background: linear-gradient(140deg, #5b54cf, #4451c9);
+    }
+    .hero-grad-text {
+      background: linear-gradient(100deg, #f4f3ff 8%, #9c9bff 54%, #65a9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html:not(.dark) .hero-grad-text {
+      background: linear-gradient(100deg, #283b75, #5864ca 55%, #3889d9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .card-surface {
+      background: linear-gradient(145deg, rgba(36, 40, 65, 0.86), rgba(27, 29, 49, 0.75));
+      border-color: rgba(190, 194, 255, 0.14);
+    }
+    html:not(.dark) .card-surface {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: #d9e2f5;
+      box-shadow: 0 8px 25px rgba(99, 124, 165, 0.08);
+    }
+    .send-grad {
+      background: linear-gradient(135deg, #8586ff, #5d83e6);
+    }
+    .new-chat-grad {
+      background: linear-gradient(100deg, rgba(98, 103, 222, 0.23), rgba(75, 88, 156, 0.12));
+      border-color: rgba(142, 143, 255, 0.36);
+    }
+    html:not(.dark) .new-chat-grad {
+      background: linear-gradient(100deg, rgba(88, 100, 202, 0.14), rgba(56, 137, 217, 0.08));
+      border-color: rgba(88, 100, 202, 0.32);
+    }
+    .star-dot {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: #dce7ff;
+      opacity: 0.72;
+      box-shadow: 0 0 9px #b7c9ff;
+    }
+    html:not(.dark) .star-dot {
+      background: #ffffff;
+      box-shadow: 0 0 8px #8aaaff;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-brand-periwinkle/30">
+  <!-- Ambient Starfield Background -->
+  <div class="ambient-bg fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <i class="star-dot" style="left: 21%; top: 17%;"></i>
+    <i class="star-dot" style="left: 78%; top: 22%;"></i>
+    <i class="star-dot" style="left: 64%; top: 53%;"></i>
+    <i class="star-dot" style="left: 88%; top: 76%;"></i>
+    <i class="star-dot" style="left: 37%; top: 82%;"></i>
+    <i class="star-dot" style="left: 12%; top: 65%;"></i>
+  </div>
+
+  <!-- Android Slide-out Navigation Drawer Scrim -->
+  <div id="scrim" class="fixed inset-0 bg-dark-surface/70 backdrop-blur-sm z-30 hidden transition-opacity duration-surface-enter"></div>
+
+  <!-- Android Navigation Drawer -->
+  <aside id="sidebar" aria-label="Main navigation" class="fixed inset-y-0 left-0 w-72 max-w-[84vw] min-h-[884px] bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-r border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-xl z-40 -translate-x-full transition-transform duration-surface-enter flex flex-col px-gutter-lg py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex items-center gap-gutter-md pb-gutter-xl">
+      <div class="brand-mark-grad w-10 h-10 rounded-md grid place-items-center font-headline text-headline-sm text-dark-on-primary shrink-0">R</div>
+      <div class="flex flex-col min-w-0">
+        <strong class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">RAG Notebook</strong>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">STUDENT EDITION</span>
+      </div>
+      <button id="closeSidebar" type="button" aria-label="Close navigation drawer" class="ml-auto w-8 h-8 rounded-sm grid place-items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+
+    <!-- COMPONENT: button-with-icon -->
+    <button id="newChat" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="new-chat-grad w-full h-11 px-gutter-md rounded-md border flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface font-label text-label-lg mb-gutter-xl transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-md text-brand-periwinkle" aria-hidden="true">add</span>
+      <span data-design-text-token="label-lg">New conversation</span>
+    </button>
+
+    <div class="font-label text-label-sm text-light-outline dark:text-dark-outline uppercase px-gutter-sm pb-gutter-sm" data-design-text-token="label-sm">WORKSPACE</div>
+    <nav class="flex flex-col gap-gutter-xs mb-gutter-xl">
+      <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container dark:bg-dark-primary/20 text-light-on-primary-container dark:text-dark-on-surface font-body text-body-md text-left">
+        <span class="material-symbols-outlined text-title-md text-brand-periwinkle" aria-hidden="true">home</span>
+        <span data-design-text-token="body-md">My notebook</span>
+      </button>
+      <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-md text-left">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+        <span data-design-text-token="body-md">My documents</span>
+      </button>
+    </nav>
+
+    <div class="flex items-center justify-between px-gutter-sm pb-gutter-sm">
+      <span class="font-label text-label-sm text-light-outline dark:text-dark-outline uppercase" data-design-text-token="label-sm">RECENT</span>
+      <button id="clearHistory" type="button" class="font-label text-label-sm text-light-outline dark:text-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface">Clear</button>
+    </div>
+    <div id="historyList" class="flex flex-col gap-gutter-xs overflow-y-auto">
+      <button type="button" class="history-item w-full text-left px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-md truncate">Biology — Cell structure</button>
+      <button type="button" class="history-item w-full text-left px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-md truncate">Physics revision notes</button>
+      <button type="button" class="history-item w-full text-left px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-md truncate">Introduction to AI</button>
+    </div>
+
+    <div class="mt-auto pt-gutter-lg flex flex-col gap-gutter-sm">
+      <button type="button" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-md text-left">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span data-design-text-token="body-md">Settings</span>
+      </button>
+      <button type="button" class="w-full flex items-center gap-gutter-md pt-gutter-md px-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant text-left">
+        <span class="avatar-grad w-9 h-9 rounded-full grid place-items-center font-title text-title-sm text-dark-on-primary shrink-0">S</span>
+        <span class="flex flex-col min-w-0">
+          <strong class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Student account</strong>
+          <small class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Free workspace</small>
+        </span>
+        <span class="material-symbols-outlined ml-auto text-light-outline dark:text-dark-outline text-title-md" aria-hidden="true">more_horiz</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Android App Shell -->
+  <div class="relative z-10 min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Android Top App Bar -->
+    <header class="sticky top-0 z-20 h-16 px-page-margin flex items-center gap-gutter-sm border-b border-light-outline-variant/60 dark:border-dark-outline-variant/50 bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-md">
+      <!-- COMPONENT: button-icon -->
+      <button id="openSidebar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="brand-mark-grad w-8 h-8 rounded-sm grid place-items-center font-headline text-title-md text-dark-on-primary shrink-0">R</span>
+        <strong class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-sm">RAG Notebook</strong>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <span class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary/20 text-light-on-primary-container dark:text-brand-periwinkle border border-brand-periwinkle/25 whitespace-nowrap" data-design-text-token="label-sm">STUDENT EDITION</span>
+
+      <button id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">
+        <span id="themeIcon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">light_mode</span>
+      </button>
+    </header>
+
+    <!-- Scrollable Main Study Canvas -->
+    <main class="flex-1 flex flex-col px-page-margin pt-gutter-xl pb-gutter-md">
+      <!-- Welcome Hero -->
+      <section id="welcome" class="mb-gutter-xl">
+        <div class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-brand-periwinkle mb-gutter-md">
+          <span class="material-symbols-outlined text-title-sm text-brand-periwinkle" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm">YOUR PERSONAL STUDY SPACE</span>
+        </div>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile hero-grad-text text-balance mb-gutter-md">
+          Good to see you.<br>What shall we learn?
+        </h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mb-gutter-sm">
+          Your notes, your knowledge, all in one place. Ask questions about your study materials and learn with confidence.
+        </p>
+
+        <div class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-sm text-brand-periwinkle" aria-hidden="true">verified</span>
+          <span data-design-text-token="body-sm">Answers grounded in your uploaded sources</span>
+        </div>
+      </section>
+
+      <!-- Study Shortcuts 2x2 Grid -->
+      <section aria-label="Study shortcuts" class="suggestions grid grid-cols-2 gap-gutter-md items-stretch mb-gutter-lg">
+        <!-- COMPONENT: card-interactive-2 -->
+        <button type="button" data-prompt="Summarise my notes into clear, short revision points." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suggestion-card card-surface h-full flex flex-col items-start text-left p-gutter-md rounded-lg border transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-brand-periwinkle text-headline-sm mb-gutter-sm" aria-hidden="true">summarize</span>
+          <strong class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="title-sm">Summarise notes</strong>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Turn long chapters into clear, short revision notes.</p>
+        </button>
+
+        <button type="button" data-prompt="Explain a difficult topic in simple words, step by step." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suggestion-card card-surface h-full flex flex-col items-start text-left p-gutter-md rounded-lg border transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-brand-periwinkle text-headline-sm mb-gutter-sm" aria-hidden="true">auto_awesome</span>
+          <strong class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="title-sm">Explain a topic</strong>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Understand difficult ideas in simple words.</p>
+        </button>
+
+        <button type="button" data-prompt="Create a quiz from my uploaded study materials." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suggestion-card card-surface h-full flex flex-col items-start text-left p-gutter-md rounded-lg border transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-brand-periwinkle text-headline-sm mb-gutter-sm" aria-hidden="true">quiz</span>
+          <strong class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="title-sm">Test my knowledge</strong>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Practise with questions based on your materials.</p>
+        </button>
+
+        <button type="button" data-prompt="Find the key concepts and important definitions in my notes." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suggestion-card card-surface h-full flex flex-col items-start text-left p-gutter-md rounded-lg border transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-brand-periwinkle text-headline-sm mb-gutter-sm" aria-hidden="true">search</span>
+          <strong class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="title-sm">Find key concepts</strong>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Discover important ideas and definitions quickly.</p>
+        </button>
+      </section>
+
+      <!-- Chat Area -->
+      <section id="chatArea" class="flex-1 flex flex-col justify-start min-h-12">
+        <div class="chat-empty flex items-center justify-center gap-gutter-sm py-gutter-sm text-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-glow shadow-sm shrink-0"></span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Start with a question or choose a study shortcut above.</span>
+        </div>
+        <div id="messages" class="flex flex-col gap-gutter-md py-gutter-sm" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Composer -->
+    <section class="sticky bottom-0 z-20 px-page-margin pt-gutter-sm pb-gutter-md bg-gradient-to-t from-light-surface via-light-surface/95 to-transparent dark:from-dark-surface dark:via-dark-surface/95">
+      <div id="uploadStatus" class="hidden font-body text-body-sm text-brand-periwinkle px-gutter-sm pb-gutter-xs"></div>
+      <form id="chatForm" class="flex items-end gap-gutter-sm p-gutter-sm rounded-lg border border-light-outline-variant dark:border-brand-periwinkle/25 bg-light-surface-container dark:bg-dark-surface-container/95 backdrop-blur-md shadow-lg">
+        <label for="fileInput" title="Attach a document" aria-label="Attach a document" class="w-9 h-9 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant grid place-items-center cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        </label>
+        <input id="fileInput" type="file" accept=".pdf,.txt,.doc,.docx,.md" class="hidden">
+        <textarea id="promptInput" rows="1" placeholder="Ask anything about your study materials…" aria-label="Write your question" class="flex-1 min-w-0 max-h-28 resize-none border-0 bg-transparent p-gutter-xs text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:ring-0"></textarea>
+        <button type="submit" aria-label="Send message" class="send-grad w-9 h-9 rounded-sm text-dark-on-primary grid place-items-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+      <p class="text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+        RAG Notebook can make mistakes. Check important information against your sources.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const sidebar = $("sidebar");
+    const scrim = $("scrim");
+    const input = $("promptInput");
+    const messages = $("messages");
+    const welcome = $("welcome");
+    const suggestions = document.querySelector(".suggestions");
+
+    function openDrawer() {
+      sidebar.classList.remove("-translate-x-full");
+      scrim.classList.remove("hidden");
+    }
+    function closeDrawer() {
+      sidebar.classList.add("-translate-x-full");
+      scrim.classList.add("hidden");
+    }
+    $("openSidebar").addEventListener("click", openDrawer);
+    $("closeSidebar").addEventListener("click", closeDrawer);
+    scrim.addEventListener("click", closeDrawer);
+
+    $("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      $("themeIcon").textContent = isDark ? "light_mode" : "dark_mode";
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#101321" : "#edf4ff";
+    });
+
+    $("newChat").addEventListener("click", () => {
+      messages.innerHTML = "";
+      welcome.classList.remove("hidden");
+      suggestions.classList.remove("hidden");
+      document.querySelector(".chat-empty").classList.remove("hidden");
+      input.value = "";
+      closeDrawer();
+      input.focus();
+    });
+
+    $("clearHistory").addEventListener("click", () => {
+      $("historyList").innerHTML = '<div class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-outline dark:text-dark-outline">No recent conversations</div>';
+    });
+
+    document.querySelectorAll(".suggestion-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        input.value = card.dataset.prompt;
+        input.focus();
+        resizeInput();
+      });
+    });
+
+    function resizeInput() {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 112) + "px";
+    }
+    input.addEventListener("input", resizeInput);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        $("chatForm").requestSubmit();
+      }
+    });
+
+    $("fileInput").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (f) {
+        $("uploadStatus").classList.remove("hidden");
+        $("uploadStatus").textContent = "Attached: " + f.name + " · File selected locally";
+      }
+    });
+
+    function addMessage(text, role) {
+      const el = document.createElement("div");
+      if (role === "user") {
+        el.className = "self-end max-w-[85%] px-gutter-lg py-gutter-md rounded-lg rounded-br-sm bg-dark-primary text-dark-on-primary font-body text-body-md whitespace-pre-wrap";
+      } else {
+        el.className = "self-start max-w-[88%] px-gutter-lg py-gutter-md rounded-lg rounded-bl-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md whitespace-pre-wrap";
+      }
+      el.textContent = text;
+      messages.appendChild(el);
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    $("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      if (!value) return;
+      welcome.classList.add("hidden");
+      suggestions.classList.add("hidden");
+      document.querySelector(".chat-empty").classList.add("hidden");
+      addMessage(value, "user");
+      input.value = "";
+      resizeInput();
+      window.setTimeout(() => {
+        addMessage("I'm ready to help. Connect your RAG backend to retrieve information from uploaded documents and generate a source-grounded answer here.", "assistant");
+      }, 350);
+    });
+  </script>
+
+
+</body></html>

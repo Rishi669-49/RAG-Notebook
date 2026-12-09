@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.ambient-bg {
+  background:
+    radial-gradient(ellipse at 74% 26%, rgba(35, 85, 145, 0.23), transparent 35%),
+    radial-gradient(ellipse at 56% 88%, rgba(92, 55, 153, 0.22), transparent 36%),
+    linear-gradient(125deg, #111321, #10111b 70%);
+}
+
+html:not(.dark) .ambient-bg {
+  background:
+    radial-gradient(ellipse at 80% 15%, rgba(117, 174, 255, 0.42), transparent 38%),
+    radial-gradient(ellipse at 20% 85%, rgba(163, 190, 255, 0.36), transparent 40%),
+    linear-gradient(130deg, #f5f8ff, #e5efff);
+}
+
+.brand-mark-grad {
+  background: linear-gradient(145deg, #5b54cf, #4451c9);
+  box-shadow: 0 7px 24px rgba(102, 100, 219, 0.28);
+}
+
+.avatar-grad {
+  background: linear-gradient(140deg, #5b54cf, #4451c9);
+}
+
+.hero-grad-text {
+  background: linear-gradient(100deg, #f4f3ff 8%, #9c9bff 54%, #65a9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .hero-grad-text {
+  background: linear-gradient(100deg, #283b75, #5864ca 55%, #3889d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-surface {
+  background: linear-gradient(145deg, rgba(36, 40, 65, 0.86), rgba(27, 29, 49, 0.75));
+  border-color: rgba(190, 194, 255, 0.14);
+}
+
+html:not(.dark) .card-surface {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #d9e2f5;
+  box-shadow: 0 8px 25px rgba(99, 124, 165, 0.08);
+}
+
+.send-grad {
+  background: linear-gradient(135deg, #8586ff, #5d83e6);
+}
+
+.new-chat-grad {
+  background: linear-gradient(100deg, rgba(98, 103, 222, 0.23), rgba(75, 88, 156, 0.12));
+  border-color: rgba(142, 143, 255, 0.36);
+}
+
+html:not(.dark) .new-chat-grad {
+  background: linear-gradient(100deg, rgba(88, 100, 202, 0.14), rgba(56, 137, 217, 0.08));
+  border-color: rgba(88, 100, 202, 0.32);
+}
+
+.star-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #dce7ff;
+  opacity: 0.72;
+  box-shadow: 0 0 9px #b7c9ff;
+}
+
+html:not(.dark) .star-dot {
+  background: #ffffff;
+  box-shadow: 0 0 8px #8aaaff;
+}
+
+.orb-core {
+  background: radial-gradient(circle at 32% 28%, #c1c5ff, #7474df 35%, #383d8c 72%, #191b3e);
+  box-shadow: 0 0 65px rgba(116, 116, 255, 0.33), inset -12px -15px 25px #11132e;
+}
+
+.orbit-ring {
+  border: 1px solid rgba(153, 159, 255, 0.26);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
